@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuzzy Wire Flower Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    background:#fff7fb;
+    color:#5a3e36;
+}
+
+/* NAVIGATION */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:white;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    padding:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.navbar button{
+    width:auto;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:#f7a8b8;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+}
+
+/* SECTIONS */
+
+.page-section{
+    display:none;
+}
+
+.page-section.active{
+    display:block;
+}
+
+/* HOMEPAGE */
+
+header{
+    background:linear-gradient(135deg,#f8c8dc,#ffd6e0);
+    color:#5a3e36;
+    text-align:center;
+    padding:80px 20px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* FLOATING FLOWERS */
+
+.float1,.float2,.float3{
+    position:absolute;
+    font-size:90px;
+    opacity:0.2;
+    animation:float 5s ease-in-out infinite;
+}
+
+.float1{
+    top:10%;
+    left:10%;
+}
+
+.float2{
+    top:20%;
+    right:10%;
+    animation-delay:1s;
+}
+
+.float3{
+    bottom:10%;
+    left:45%;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0px);}
+}
+
+header h2{
+    font-family:'Great Vibes',cursive;
+    font-size:95px;
+    margin:0;
+}
+
+header p{
+    font-size:22px;
+    margin-top:15px;
+}
+
+/* ABOUT SECTION */
+
+.about-section{
+    min-height:100vh;
+    background:linear-gradient(to bottom,#fff7fb,#ffe8f0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:80px 20px;
+}
+
+.about-box{
+    max-width:1100px;
+    background:white;
+    padding:80px;
+    border-radius:35px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    position:relative;
+    overflow:hidden;
+}
+
+/* DECORATIONS */
+
+.about-box::before{
+    content:"🌸";
+    position:absolute;
+    top:-10px;
+    left:20px;
+    font-size:100px;
+    opacity:0.12;
+}
+
+.about-box::after{
+    content:"🌷";
+    position:absolute;
+    bottom:-10px;
+    right:20px;
+    font-size:100px;
+    opacity:0.12;
+}
+
+.about-title{
+    font-family:'Playfair Display';
+    font-size:70px;
+    color:#d96c8c;
+    margin-bottom:35px;
+}
+
+.about-text{
+    font-family:'Playfair Display';
+    font-size:28px;
+    line-height:2.4;
+    font-weight:600;
+    color:#5a3e36;
+}
+
+.highlight{
+    color:#d96c8c;
+}
+
+.about-btn{
+    margin-top:40px;
+    background:#a7c7e7;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* PRODUCTS */
+
+.section{
+    padding:20px;
+}
+
+.box-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px;
+    padding:10px;
+}
+
+.box{
+    background:white;
+    border-radius:12px;
+    text-align:center;
+    padding:10px;
+    border:1px solid #ffe1ea;
+    box-shadow:0 2px 6px rgba(0,0,0,0.05);
+}
+
+.box img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.box p{
+    margin:8px 0;
+    font-size:14px;
+    font-weight:bold;
+    color:#e07a9d;
+}
+
+button{
+    width:100%;
+    padding:8px;
+    font-size:12px;
+    border:none;
+    background:#f7a8b8;
+    color:white;
+    border-radius:8px;
+}
+
+/* CART */
+
+.cart{
+    background:white;
+    padding:12px;
+    border-top:2px solid #f7a8b8;
+}
+
+.fb-btn{
+    background:#a7c7e7;
+    width:100%;
+    padding:10px;
+    border:none;
+    color:white;
+    border-radius:6px;
+}
+
+input,textarea{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:10px;
+    border:1px solid #ffd6e0;
+    border-radius:6px;
+}
+
+.note-box{
+    background:#fff0f5;
+    border:1px solid #ffd6e0;
+    padding:12px;
+    border-radius:12px;
+    font-size:13px;
+    color:#5a3e36;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<div class="navbar">
+
+<button onclick="showSection('home')">Home</button>
+
+<button onclick="showSection('about')">About</button>
+
+<button onclick="showSection('products')">Products</button>
+
+</div>
+
+<!-- HOME -->
+
+<section id="home" class="page-section active">
+
+<header>
+
+<div class="float1">🌷</div>
+<div class="float2">🌺</div>
+<div class="float3">🌻</div>
+
+<h2>🌸 Fuzzy Wire Flower Shop</h2>
+
+<p>
+Handmade fuzzy wire bouquets crafted with love, creativity, and passion ✨
+</p>
+
+</header>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="page-section">
+
+<section class="about-section">
+
+<div class="about-box">
+
+<h1 class="about-title">ABOUT</h1>
+
+<p class="about-text">
+
+It started as <span class="highlight">curiosity</span> to make a bouquet out of fuzzy wire
+that led me to create it on my own.
+
+What started as a simple hobby slowly became a growing small business
+through <span class="highlight">creativity</span>, passion, and dedication.
+
+Every bouquet is handcrafted with love to make every occasion
+extra special, meaningful, and memorable 🌸
+
+</p>
+
+<a href="https://www.facebook.com/share/1ALL4DzWTM/?mibextid=wwXIfr" target="_blank">
+
+<button class="about-btn">
+💬 Facebook / Messenger
+</button>
+
+</a>
+
+</div>
+
+</section>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products" class="page-section">
+
+<div class="section">
+
+<h3 style="padding-left:10px;">🌷 Tulips</h3>
+
+<div class="box-grid">
+
+<div class="box">
+<img src="https://i.pinimg.com/736x/e8/28/f1/e828f172cf0c5e85ec1c867cd7127f4a.jpg">
+<p>₱150</p>
+<button onclick="add('Tulips - ₱150')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/736x/2b/a2/91/2ba29112d88f83ecca0a372b77d4c5b4.jpg">
+<p>₱160</p>
+<button onclick="add('Tulips - ₱160')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/1200x/0c/52/b3/0c52b33030f6e0db1b31c61b0d1755e6.jpg">
+<p>₱175</p>
+<button onclick="add('Tulips - ₱175')">Add to Cart</button>
+</div>
+
+</div>
+
+<h3 style="padding-left:10px;">🌺 Hibiscus</h3>
+
+<div class="box-grid">
+
+<div class="box">
+<img src="https://i.pinimg.com/1200x/a7/09/0f/a7090f5dbdebfd2d382e9877093a87ec.jpg">
+<p>₱150</p>
+<button onclick="add('Hibiscus - ₱150')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/736x/f1/79/1d/f1791d76a6df61e690dd469a2d428b1d.jpg">
+<p>₱165</p>
+<button onclick="add('Hibiscus - ₱165')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/736x/d3/25/48/d3254895d812c25dcca2283b4f0146af.jpg">
+<p>₱175</p>
+<button onclick="add('Hibiscus - ₱175')">Add to Cart</button>
+</div>
+
+</div>
+
+<h3 style="padding-left:10px;">🌻 Sunflower</h3>
+
+<div class="box-grid">
+
+<div class="box">
+<img src="https://i.pinimg.com/1200x/ee/57/b0/ee57b0b5942cdd27810a7f9d89667cd1.jpg">
+<p>₱180</p>
+<button onclick="add('Sunflower - ₱180')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/1200x/ac/63/6e/ac636e7f2c85481d9a02b948d605d7cc.jpg">
+<p>₱180</p>
+<button onclick="add('Sunflower - ₱180')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/736x/40/d8/c8/40d8c8a36e3f455e32ee310cac6cfa6c.jpg">
+<p>₱200</p>
+<button onclick="add('Sunflower - ₱200')">Add to Cart</button>
+</div>
+
+</div>
+
+<h3 style="padding-left:10px;">🎁 Custom Bouquet</h3>
+
+<div class="box-grid">
+
+<div class="box">
+<img src="https://i.pinimg.com/736x/75/a5/31/75a531cfb06608a51be237b5ce58641d.jpg">
+<p>₱250</p>
+<button onclick="add('Custom - ₱250')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/736x/d6/8c/a7/d68ca76c7090d7bbb64c3d40b272c9c8.jpg">
+<p>₱265</p>
+<button onclick="add('Custom - ₱265')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://i.pinimg.com/1200x/76/90/65/7690652eab53abc1fe72ad1bd3cf93d0.jpg">
+<p>₱280</p>
+<button onclick="add('Custom - ₱280')">Add to Cart</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- CART -->
+
+<div class="cart">
+
+<h3>🛒 Cart</h3>
+
+<ul id="list"></ul>
+
+<h3>👤 Buyer Details</h3>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="text" id="address" placeholder="Complete Address">
+
+<textarea id="note" placeholder="Message (Optional)"></textarea>
+
+<h3>💳 Payment Method</h3>
+
+<div style="display:flex; flex-direction:column; gap:5px;">
+
+<button onclick="setPayment('GCash')">↑ GCash</button>
+
+<button onclick="setPayment('COD')" style="background:#ddd;color:black;">
+↓ Cash on Delivery
+</button>
+
+</div>
+
+<p id="paymentText">Selected: GCash</p>
+
+<h4>💸 GCash: 0921-288-5495</h4>
+
+<h3>📌 Important Note</h3>
+
+<p class="note-box">
+⚠️ Please take a screenshot of your order and send it to my Messenger after placing your order.
+</p>
+
+<button class="fb-btn" onclick="openFB()">
+💬 Chat on Facebook
+</button>
+
+<button onclick="checkout()">Checkout</button>
+
+</div>
+
+</section>
+
+<script>
+
+function showSection(sectionId){
+
+    document.querySelectorAll('.page-section').forEach(section=>{
+        section.classList.remove('active');
+    });
+
+    document.getElementById(sectionId).classList.add('active');
+}
+
+let cart = [];
+let paymentMethod = "GCash";
+
+function add(item){
+    cart.push(item);
+    render();
+}
+
+function render(){
+
+    document.getElementById("list").innerHTML = "";
+
+    cart.forEach(i=>{
+
+        let li = document.createElement("li");
+
+        li.textContent = i;
+
+        document.getElementById("list").appendChild(li);
+
+    });
+}
+
+function setPayment(method){
+
+    paymentMethod = method;
+
+    document.getElementById("paymentText").innerText = "Selected: " + method;
+}
+
+function openFB(){
+
+    window.open("https://www.facebook.com/share/1ALL4DzWTM/?mibextid=wwXIfr","_blank");
+}
+
+function checkout(){
+
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let note = document.getElementById("note").value;
+
+    alert(`ORDER CONFIRMED 🌸
+
+Name: ${name}
+Address: ${address}
+Items: ${cart.join(", ")}
+Payment: ${paymentMethod}
+Note: ${note}
+
+GCash: 0921-288-5495
+
+Send screenshot to Messenger.`);
+
+}
+
+</script>
+
+</body>
+</html>
